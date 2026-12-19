@@ -54,3 +54,7 @@ def deduplicate(raw):
 
 def clean_batch(texts):
     return [clean_text(t) for t in texts]
+
+
+def clean_batch(texts):
+    return [clean_text(t) for t in texts]
