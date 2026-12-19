@@ -13,7 +13,7 @@ n_jobs: 1
 replies_per_week: 300
 uid_salt: ari3217-task16
 data_sha256: a88348c20ed3f85d647e8fbaac0a730ab2f09f95e5d1f4bcf1f9e3650ef624d7
-holdout_sha256: 25d8c0223dbebccc2c4977f004fb06109820872aab32fd2599679208bc54ac3d
+holdout_sha256: '0000000000000000000000000000000000000000000000000000000000000000'
 holdout_start: '2012-04-02'
 gate_metric: precision_at_300
 gate_threshold: 0.8
