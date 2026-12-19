@@ -15,7 +15,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer
 
-from .dedup import clean_text, deduplicate, load_reviews
+from .dedup import clean_batch, deduplicate, load_reviews
 from .triage import fit_text_model, split, vectorizer, weekly_queue
 
 CONFIG = Path("config/config.yaml")
@@ -123,10 +123,6 @@ def choose_split(rv, original, cfg, mode):
         recent, min(cfg["n_train"], len(recent)), replace=False
     ))
     return recent, va, te
-
-
-def clean_batch(texts):
-    return [clean_text(t) for t in texts]
 
 
 def model_pipeline(hv, tf, model):
@@ -306,6 +302,7 @@ def evaluate(rv, original, digest, holdout, cfg, mode, log_model=False):
             logged = mlflow.sklearn.log_model(
                 pipe, name="model", code_paths=["src/review_intel"],
                 pyfunc_predict_fn="decision_function",
+                skops_trusted_types=["review_intel.dedup.clean_batch"],
                 pip_requirements=["scikit-learn==1.5.2", "numpy==2.1.3",
                                   "scipy==1.14.1", "pandas==2.2.3",
                                   "joblib==1.4.2", "cloudpickle"],

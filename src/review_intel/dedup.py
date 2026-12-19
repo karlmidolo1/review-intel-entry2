@@ -50,3 +50,7 @@ def deduplicate(raw):
               'votes_2006_count':int(rv.loc[rv.year==2006,'helpful_votes'].sum()),'reviews_2006_count':int((rv.year==2006).sum()),
               'votes_2012_count':int(rv.loc[rv.year==2012,'helpful_votes'].sum()),'reviews_2012_count':int((rv.year==2012).sum())}
     return rv,checks
+
+
+def clean_batch(texts):
+    return [clean_text(t) for t in texts]
