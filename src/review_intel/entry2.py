@@ -303,7 +303,6 @@ def evaluate(rv, original, digest, holdout, cfg, mode, log_model=False):
                 pipe, name="model", code_paths=["src/review_intel"],
                 pyfunc_predict_fn="decision_function",
                 skops_trusted_types=["review_intel.dedup.clean_batch"],
-                skops_trusted_types=["review_intel.dedup.clean_batch"],
                 pip_requirements=["scikit-learn==1.5.2", "numpy==2.1.3",
                                   "scipy==1.14.1", "pandas==2.2.3",
                                   "joblib==1.4.2", "cloudpickle"],
